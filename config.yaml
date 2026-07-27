@@ -1,0 +1,55 @@
+# ============================================================
+# VibeRefine Local — 全局配置文件
+# ============================================================
+
+app:
+  # 界面语言（当前仅支持 zh-CN）
+  language: zh-CN
+
+  # 是否置顶显示（true=窗口始终在其他窗口之上）
+  always_on_top: false
+
+  # 全局呼出快捷键（格式: 修饰键+键名）
+  # 支持的修饰键: Ctrl, Alt, Shift, Win
+  # 支持的键名: A-Z, 0-9, F1-F12
+  hotkey: Win+Shift+V
+
+  # 关闭按钮是否最小化到系统托盘（true=点×不退出，缩到托盘）
+  minimize_to_tray: true
+
+  # 提示词优化模式（启动后自动恢复该模式）
+  #   one-shot: 一次性模式 — 输入后直接优化出结果
+  #   qa:       提问式模式 — AI 先追问缺失信息，用户回答后再生成结果
+  prompt_refine_mode: one-shot
+
+ai:
+  # LM Studio 服务地址（含端口）
+  # 默认地址: http://localhost:1234
+  # 如需远程连接，改为目标 IP，如 http://192.168.1.100:1234
+  endpoint: http://localhost:1234
+
+  # 使用的模型名称（需在 LM Studio 中已加载）
+  # 建议:
+  #   - unsloth/qwen3-vl-8b-instruct  （支持视觉，推荐）
+  #   - qwen2.5-coder-7b-instruct     （纯文本，速度更快）
+  #   - deepseek-coder-6.7b-instruct  （代码能力强）
+  # 如果 LM Studio 中的模型名不同，请在此修改
+  model: unsloth/qwen3-vl-8b-instruct
+
+  # 生成温度（0.0~1.0）
+  #   0.0-0.3: 精确稳定（推荐，适合代码和结构化输出）
+  #   0.4-0.7: 适度创意（适合文案和对话）
+  #   0.8-1.0: 高度随机（适合创意写作）
+  temperature: 0.3
+
+  # 每次生成的最大 Token 数
+  # 2048 适合日常使用，复杂任务可改为 4096
+  max_tokens: 2048
+
+database:
+  # SQLite 数据库文件路径
+  # 支持绝对路径和相对路径（相对路径相对于 exe 所在目录）
+  # 示例: ./vibe.db     = 和 exe 同目录
+  #        ./data/db    = exe 所在目录的 data 子目录
+  #        D:/data/vibe.db = 绝对路径
+  path: ./vibe.db

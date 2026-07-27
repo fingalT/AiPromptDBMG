@@ -1,0 +1,41 @@
+# --- Go ---
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.syso
+*.syso.bak
+go.work
+
+# --- Wails ---
+frontend/wailsjs/go/main/
+frontend/dist/
+
+# --- Node / Frontend ---
+node_modules/
+frontend/node_modules/
+frontend/package-lock.json
+
+# --- Build output ---
+build/bin/
+build/darwin/
+build/windows/installer/
+
+# --- IDE ---
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Temp (canBdel pattern) ---
+canBdel_*
+
+# --- Config with secrets ---
+*.env
